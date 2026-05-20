@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebAuditPro - Web渗透测试与代码审计工具</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>WebAuditPro</h1>
+            <p class="subtitle">Web渗透测试与代码审计工具</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab active" data-tab="web-scan">Web漏洞扫描</button>
+            <button class="tab" data-tab="code-audit">代码审计</button>
+            <button class="tab" data-tab="results">历史结果</button>
+        </nav>
+
+        <main>
+            <!-- Web漏洞扫描 -->
+            <section id="web-scan" class="tab-content active">
+                <h2>Web漏洞扫描</h2>
+                <form id="web-scan-form">
+                    <div class="form-group">
+                        <label for="target-url">目标URL:</label>
+                        <input type="text" id="target-url" placeholder="https://example.com" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">开始扫描</button>
+                </form>
+
+                <div id="web-scan-progress" class="progress hidden">
+                    <div class="spinner"></div>
+                    <p>正在扫描目标网站...</p>
+                </div>
+
+                <div id="web-scan-result" class="result hidden">
+                    <h3>扫描结果</h3>
+                    <div id="web-scan-summary"></div>
+                    <div id="web-scan-vulnerabilities"></div>
+                </div>
+            </section>
+
+            <!-- 代码审计 -->
+            <section id="code-audit" class="tab-content">
+                <h2>代码审计</h2>
+                <form id="code-audit-form" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="code-files">上传代码文件/压缩包:</label>
+                        <input type="file" id="code-files" multiple accept=".py,.php,.js,.jsx,.ts,.tsx,.java,.zip,.tar.gz">
+                        <p class="hint">支持: Python, PHP, JavaScript, TypeScript, Java</p>
+                    </div>
+                    <button type="submit" class="btn btn-primary">开始审计</button>
+                </form>
+
+                <div id="code-audit-progress" class="progress hidden">
+                    <div class="spinner"></div>
+                    <p>正在审计代码...</p>
+                </div>
+
+                <div id="code-audit-result" class="result hidden">
+                    <h3>审计结果</h3>
+                    <div id="code-audit-summary"></div>
+                    <div id="code-audit-issues"></div>
+                </div>
+            </section>
+
+            <!-- 历史结果 -->
+            <section id="results" class="tab-content">
+                <h2>历史结果</h2>
+                <div class="results-list">
+                    <div id="scan-results-list">
+                        <h3>Web扫描记录</h3>
+                        <ul id="scan-list"></ul>
+                    </div>
+                    <div id="audit-results-list">
+                        <h3>代码审计记录</h3>
+                        <ul id="audit-list"></ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>WebAuditPro v1.0 | 仅用于合法的渗透测试与安全审计</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
